@@ -1,0 +1,13 @@
+/fixture-runner
+/dist/
+*.test
+*.out
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfplan
+fixture_override.tf
+.idea/
+.vscode/
+.DS_Store
