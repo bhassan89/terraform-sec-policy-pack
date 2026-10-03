@@ -1,4 +1,10 @@
 # Helpers for reading `terraform show -json` plan output.
+#
+# Checks look at resource_changes (the planned "after" values) and at the
+# configuration block, which is the only place that records which resource
+# another resource points at before apply. A new bucket's id is unknown at plan
+# time, so aws_s3_bucket_versioning.bucket = aws_s3_bucket.x.id can only be
+# linked back to the bucket through configuration references.
 package lib.tfpp.plan
 
 import rego.v1
@@ -44,6 +50,52 @@ module_prefix(r) := "" if not r.module_address
 local_address(r) := sprintf("%s.%s", [r.type, r.name])
 
 config_address(r) := concat("", [module_prefix(r), local_address(r)])
+
+# Configuration resources keyed by module-qualified address.
+config_resources[addr] := res if {
+	walk(input.configuration.root_module, [path, res])
+	count(path) >= 2
+	path[count(path) - 2] == "resources"
+	is_number(path[count(path) - 1])
+	res.address
+	res.mode == "managed"
+	addr := concat("", [module_path(path), res.address])
+}
+
+module_path(path) := concat("", [sprintf("module.%s.", [path[i + 1]]) |
+	some i, p in path
+	p == "module_calls"
+])
+
+# Does resource r point at target through attribute attr? Either a reference in
+# configuration (aws_s3_bucket.x.id) or a literal value that matches one of the
+# target's known identifiers.
+links(r, attr, target) if {
+	module_prefix(r) == module_prefix(target)
+	cfg := config_resources[config_address(r)]
+	some ref in cfg.expressions[attr].references
+	ref_matches(ref, local_address(target))
+}
+
+links(r, attr, target) if {
+	v := after(r)[attr]
+	is_string(v)
+	v != ""
+	some k in ["bucket", "id", "arn", "name", "key_id", "function_name"]
+	after(target)[k] == v
+}
+
+ref_matches(ref, addr) if ref == addr
+
+ref_matches(ref, addr) if startswith(ref, sprintf("%s.", [addr]))
+
+ref_matches(ref, addr) if startswith(ref, sprintf("%s[", [addr]))
+
+# Resources of type t whose attribute attr points at target.
+linked(t, attr, target) := {r |
+	some r in resources(t)
+	links(r, attr, target)
+}
 
 # Build a deny result. The check id comes from the calling package's METADATA so
 # it is written down once. conftest keeps the extra keys as metadata, trivy
