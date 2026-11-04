@@ -34,3 +34,13 @@ test_block_on_other_bucket if {
 	other_refs := [t.config("aws_s3_bucket_public_access_block", "b", {"bucket": ["aws_s3_bucket.other.id", "aws_s3_bucket.other"]})]
 	count(check.deny) == 1 with input as t.plan([bucket, pab(all_on)], other_refs)
 }
+
+test_account_level_block if {
+	acct := t.change("aws_s3_account_public_access_block", "this", all_on)
+	count(check.deny) == 0 with input as t.plan([bucket, acct], [])
+}
+
+test_partial_account_level_block_doesnt_count if {
+	acct := t.change("aws_s3_account_public_access_block", "this", object.union(all_on, {"ignore_public_acls": false}))
+	count(check.deny) == 1 with input as t.plan([bucket, acct], [])
+}

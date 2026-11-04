@@ -4,7 +4,8 @@
 #   The public access block is what stops a later ACL or bucket policy change
 #   from making objects public. New buckets get it by default since April 2023,
 #   but only when created without one; Terraform users often add a partial block
-#   or none at all. All four settings must be true.
+#   or none at all. All four settings must be true, unless an account-level
+#   aws_s3_account_public_access_block in the same plan already sets all four.
 # scope: package
 # related_resources:
 #   - https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html
@@ -33,13 +34,20 @@ complete(r) if {
 	}
 }
 
+account_level_complete if {
+	some r in plan.resources("aws_s3_account_public_access_block")
+	complete(r)
+}
+
 deny contains res if {
+	not account_level_complete
 	some b in plan.resources("aws_s3_bucket")
 	count(plan.linked("aws_s3_bucket_public_access_block", "bucket", b)) == 0
 	res := plan.result(rego.metadata.chain(), "no aws_s3_bucket_public_access_block", b)
 }
 
 deny contains res if {
+	not account_level_complete
 	some b in plan.resources("aws_s3_bucket")
 	some pab in plan.linked("aws_s3_bucket_public_access_block", "bucket", b)
 	off := [s | some s in settings; not plan.is_true(pab, s)]
