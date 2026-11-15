@@ -1,0 +1,316 @@
+{
+  "format_version": "1.2",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_eks_cluster.main",
+          "mode": "managed",
+          "type": "aws_eks_cluster",
+          "name": "main",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 1,
+          "values": {
+            "bootstrap_self_managed_addons": true,
+            "enabled_cluster_log_types": [
+              "api",
+              "audit",
+              "authenticator"
+            ],
+            "encryption_config": [
+              {
+                "provider": [
+                  {
+                    "key_arn": "arn:aws:kms:eu-west-1:111122223333:key/0d6c3f1e-5b2a-4c8e-9f17-3a2b1c0d9e8f"
+                  }
+                ],
+                "resources": [
+                  "secrets"
+                ]
+              }
+            ],
+            "force_update_version": null,
+            "name": "platform",
+            "outpost_config": [],
+            "region": "eu-west-1",
+            "remote_network_config": [],
+            "role_arn": "arn:aws:iam::111122223333:role/eks-cluster",
+            "tags": null,
+            "timeouts": null,
+            "version": "1.34",
+            "vpc_config": [
+              {
+                "endpoint_private_access": true,
+                "endpoint_public_access": false,
+                "security_group_ids": null,
+                "subnet_ids": [
+                  "subnet-0a1b2c3d4e5f60001",
+                  "subnet-0a1b2c3d4e5f60002"
+                ]
+              }
+            ],
+            "zonal_shift_config": []
+          },
+          "sensitive_values": {
+            "access_config": [],
+            "certificate_authority": [],
+            "compute_config": [],
+            "control_plane_scaling_config": [],
+            "enabled_cluster_log_types": [
+              false,
+              false,
+              false
+            ],
+            "encryption_config": [
+              {
+                "provider": [
+                  {}
+                ],
+                "resources": [
+                  false
+                ]
+              }
+            ],
+            "identity": [],
+            "kube_api_server_config": [],
+            "kube_controller_manager_config": [],
+            "kube_scheduler_config": [],
+            "kubernetes_network_config": [],
+            "outpost_config": [],
+            "remote_network_config": [],
+            "storage_config": [],
+            "tags_all": {},
+            "upgrade_policy": [],
+            "vpc_config": [
+              {
+                "public_access_cidrs": [],
+                "subnet_ids": [
+                  false,
+                  false
+                ]
+              }
+            ],
+            "zonal_shift_config": []
+          }
+        }
+      ]
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "aws_eks_cluster.main",
+      "mode": "managed",
+      "type": "aws_eks_cluster",
+      "name": "main",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "bootstrap_self_managed_addons": true,
+          "enabled_cluster_log_types": [
+            "api",
+            "audit",
+            "authenticator"
+          ],
+          "encryption_config": [
+            {
+              "provider": [
+                {
+                  "key_arn": "arn:aws:kms:eu-west-1:111122223333:key/0d6c3f1e-5b2a-4c8e-9f17-3a2b1c0d9e8f"
+                }
+              ],
+              "resources": [
+                "secrets"
+              ]
+            }
+          ],
+          "force_update_version": null,
+          "name": "platform",
+          "outpost_config": [],
+          "region": "eu-west-1",
+          "remote_network_config": [],
+          "role_arn": "arn:aws:iam::111122223333:role/eks-cluster",
+          "tags": null,
+          "timeouts": null,
+          "version": "1.34",
+          "vpc_config": [
+            {
+              "endpoint_private_access": true,
+              "endpoint_public_access": false,
+              "security_group_ids": null,
+              "subnet_ids": [
+                "subnet-0a1b2c3d4e5f60001",
+                "subnet-0a1b2c3d4e5f60002"
+              ]
+            }
+          ],
+          "zonal_shift_config": []
+        },
+        "after_unknown": {
+          "access_config": true,
+          "arn": true,
+          "certificate_authority": true,
+          "cluster_id": true,
+          "compute_config": true,
+          "control_plane_scaling_config": true,
+          "created_at": true,
+          "deletion_protection": true,
+          "enabled_cluster_log_types": [
+            false,
+            false,
+            false
+          ],
+          "encryption_config": [
+            {
+              "provider": [
+                {}
+              ],
+              "resources": [
+                false
+              ]
+            }
+          ],
+          "endpoint": true,
+          "id": true,
+          "identity": true,
+          "kube_api_server_config": true,
+          "kube_controller_manager_config": true,
+          "kube_scheduler_config": true,
+          "kubernetes_network_config": true,
+          "outpost_config": [],
+          "platform_version": true,
+          "remote_network_config": [],
+          "status": true,
+          "storage_config": true,
+          "tags_all": true,
+          "upgrade_policy": true,
+          "vpc_config": [
+            {
+              "cluster_security_group_id": true,
+              "control_plane_egress_mode": true,
+              "public_access_cidrs": true,
+              "subnet_ids": [
+                false,
+                false
+              ],
+              "vpc_id": true
+            }
+          ],
+          "zonal_shift_config": []
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "access_config": [],
+          "certificate_authority": [],
+          "compute_config": [],
+          "control_plane_scaling_config": [],
+          "enabled_cluster_log_types": [
+            false,
+            false,
+            false
+          ],
+          "encryption_config": [
+            {
+              "provider": [
+                {}
+              ],
+              "resources": [
+                false
+              ]
+            }
+          ],
+          "identity": [],
+          "kube_api_server_config": [],
+          "kube_controller_manager_config": [],
+          "kube_scheduler_config": [],
+          "kubernetes_network_config": [],
+          "outpost_config": [],
+          "remote_network_config": [],
+          "storage_config": [],
+          "tags_all": {},
+          "upgrade_policy": [],
+          "vpc_config": [
+            {
+              "public_access_cidrs": [],
+              "subnet_ids": [
+                false,
+                false
+              ]
+            }
+          ],
+          "zonal_shift_config": []
+        }
+      }
+    }
+  ],
+  "configuration": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_eks_cluster.main",
+          "mode": "managed",
+          "type": "aws_eks_cluster",
+          "name": "main",
+          "provider_config_key": "aws",
+          "expressions": {
+            "enabled_cluster_log_types": {
+              "constant_value": [
+                "api",
+                "audit",
+                "authenticator"
+              ]
+            },
+            "encryption_config": [
+              {
+                "provider": [
+                  {
+                    "key_arn": {
+                      "constant_value": "arn:aws:kms:eu-west-1:111122223333:key/0d6c3f1e-5b2a-4c8e-9f17-3a2b1c0d9e8f"
+                    }
+                  }
+                ],
+                "resources": {
+                  "constant_value": [
+                    "secrets"
+                  ]
+                }
+              }
+            ],
+            "name": {
+              "constant_value": "platform"
+            },
+            "role_arn": {
+              "constant_value": "arn:aws:iam::111122223333:role/eks-cluster"
+            },
+            "version": {
+              "constant_value": "1.34"
+            },
+            "vpc_config": [
+              {
+                "endpoint_private_access": {
+                  "constant_value": true
+                },
+                "endpoint_public_access": {
+                  "constant_value": false
+                },
+                "subnet_ids": {
+                  "constant_value": [
+                    "subnet-0a1b2c3d4e5f60001",
+                    "subnet-0a1b2c3d4e5f60002"
+                  ]
+                }
+              }
+            ]
+          },
+          "schema_version": 1
+        }
+      ]
+    }
+  },
+  "applyable": true,
+  "complete": true,
+  "errored": false
+}
