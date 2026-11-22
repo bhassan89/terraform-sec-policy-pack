@@ -1,0 +1,26 @@
+terraform {
+  required_providers {
+    aws = {
+      source  = "hashicorp/aws"
+      version = "~> 6.70"
+    }
+  }
+}
+
+provider "aws" {
+  region = "eu-west-1"
+}
+
+resource "aws_lambda_function" "api" {
+  function_name = "orders-api"
+  role          = "arn:aws:iam::111122223333:role/orders-api"
+  runtime       = "python3.13"
+  handler       = "app.handler"
+  s3_bucket     = "artifacts-111122223333"
+  s3_key        = "orders-api.zip"
+}
+
+resource "aws_lambda_function_url" "api" {
+  function_name      = aws_lambda_function.api.function_name
+  authorization_type = "AWS_IAM"
+}

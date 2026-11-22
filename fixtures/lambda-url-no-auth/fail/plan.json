@@ -1,0 +1,292 @@
+{
+  "format_version": "1.2",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_lambda_function.api",
+          "mode": "managed",
+          "type": "aws_lambda_function",
+          "name": "api",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "accelerator_config": [],
+            "capacity_provider_config": [],
+            "code_signing_config_arn": null,
+            "dead_letter_config": [],
+            "description": null,
+            "durable_config": [],
+            "environment": [],
+            "file_system_config": [],
+            "filename": null,
+            "function_name": "orders-api",
+            "handler": "app.handler",
+            "image_config": [],
+            "image_uri": null,
+            "kms_key_arn": null,
+            "layers": null,
+            "memory_size": 128,
+            "package_type": "Zip",
+            "publish": false,
+            "publish_to": null,
+            "region": "eu-west-1",
+            "replace_security_groups_on_destroy": null,
+            "replacement_security_group_ids": null,
+            "reserved_concurrent_executions": -1,
+            "role": "arn:aws:iam::111122223333:role/orders-api",
+            "runtime": "python3.13",
+            "s3_bucket": "artifacts-111122223333",
+            "s3_key": "orders-api.zip",
+            "s3_object_version": null,
+            "skip_destroy": false,
+            "snap_start": [],
+            "source_kms_key_arn": null,
+            "tags": null,
+            "tenancy_config": [],
+            "timeout": 3,
+            "timeouts": null,
+            "use_resource_timeout_for_propagation": null,
+            "vpc_config": []
+          },
+          "sensitive_values": {
+            "accelerator_config": [],
+            "architectures": [],
+            "capacity_provider_config": [],
+            "dead_letter_config": [],
+            "durable_config": [],
+            "environment": [],
+            "ephemeral_storage": [],
+            "file_system_config": [],
+            "image_config": [],
+            "logging_config": [],
+            "snap_start": [],
+            "tags_all": {},
+            "tenancy_config": [],
+            "tracing_config": [],
+            "vpc_config": []
+          }
+        },
+        {
+          "address": "aws_lambda_function_url.api",
+          "mode": "managed",
+          "type": "aws_lambda_function_url",
+          "name": "api",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "authorization_type": "NONE",
+            "cors": [],
+            "function_name": "orders-api",
+            "invoke_mode": "BUFFERED",
+            "qualifier": null,
+            "region": "eu-west-1",
+            "timeouts": null
+          },
+          "sensitive_values": {
+            "cors": []
+          }
+        }
+      ]
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "aws_lambda_function.api",
+      "mode": "managed",
+      "type": "aws_lambda_function",
+      "name": "api",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "accelerator_config": [],
+          "capacity_provider_config": [],
+          "code_signing_config_arn": null,
+          "dead_letter_config": [],
+          "description": null,
+          "durable_config": [],
+          "environment": [],
+          "file_system_config": [],
+          "filename": null,
+          "function_name": "orders-api",
+          "handler": "app.handler",
+          "image_config": [],
+          "image_uri": null,
+          "kms_key_arn": null,
+          "layers": null,
+          "memory_size": 128,
+          "package_type": "Zip",
+          "publish": false,
+          "publish_to": null,
+          "region": "eu-west-1",
+          "replace_security_groups_on_destroy": null,
+          "replacement_security_group_ids": null,
+          "reserved_concurrent_executions": -1,
+          "role": "arn:aws:iam::111122223333:role/orders-api",
+          "runtime": "python3.13",
+          "s3_bucket": "artifacts-111122223333",
+          "s3_key": "orders-api.zip",
+          "s3_object_version": null,
+          "skip_destroy": false,
+          "snap_start": [],
+          "source_kms_key_arn": null,
+          "tags": null,
+          "tenancy_config": [],
+          "timeout": 3,
+          "timeouts": null,
+          "use_resource_timeout_for_propagation": null,
+          "vpc_config": []
+        },
+        "after_unknown": {
+          "accelerator_config": [],
+          "architectures": true,
+          "arn": true,
+          "capacity_provider_config": [],
+          "code_sha256": true,
+          "dead_letter_config": [],
+          "durable_config": [],
+          "environment": [],
+          "ephemeral_storage": true,
+          "file_system_config": [],
+          "id": true,
+          "image_config": [],
+          "invoke_arn": true,
+          "last_modified": true,
+          "logging_config": true,
+          "qualified_arn": true,
+          "qualified_invoke_arn": true,
+          "response_streaming_invoke_arn": true,
+          "signing_job_arn": true,
+          "signing_profile_version_arn": true,
+          "snap_start": [],
+          "source_code_hash": true,
+          "source_code_size": true,
+          "tags_all": true,
+          "tenancy_config": [],
+          "tracing_config": true,
+          "version": true,
+          "vpc_config": []
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "accelerator_config": [],
+          "architectures": [],
+          "capacity_provider_config": [],
+          "dead_letter_config": [],
+          "durable_config": [],
+          "environment": [],
+          "ephemeral_storage": [],
+          "file_system_config": [],
+          "image_config": [],
+          "logging_config": [],
+          "snap_start": [],
+          "tags_all": {},
+          "tenancy_config": [],
+          "tracing_config": [],
+          "vpc_config": []
+        }
+      }
+    },
+    {
+      "address": "aws_lambda_function_url.api",
+      "mode": "managed",
+      "type": "aws_lambda_function_url",
+      "name": "api",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "authorization_type": "NONE",
+          "cors": [],
+          "function_name": "orders-api",
+          "invoke_mode": "BUFFERED",
+          "qualifier": null,
+          "region": "eu-west-1",
+          "timeouts": null
+        },
+        "after_unknown": {
+          "cors": [],
+          "function_arn": true,
+          "function_url": true,
+          "id": true,
+          "url_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "cors": []
+        }
+      }
+    }
+  ],
+  "configuration": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_lambda_function.api",
+          "mode": "managed",
+          "type": "aws_lambda_function",
+          "name": "api",
+          "provider_config_key": "aws",
+          "expressions": {
+            "function_name": {
+              "constant_value": "orders-api"
+            },
+            "handler": {
+              "constant_value": "app.handler"
+            },
+            "role": {
+              "constant_value": "arn:aws:iam::111122223333:role/orders-api"
+            },
+            "runtime": {
+              "constant_value": "python3.13"
+            },
+            "s3_bucket": {
+              "constant_value": "artifacts-111122223333"
+            },
+            "s3_key": {
+              "constant_value": "orders-api.zip"
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_lambda_function_url.api",
+          "mode": "managed",
+          "type": "aws_lambda_function_url",
+          "name": "api",
+          "provider_config_key": "aws",
+          "expressions": {
+            "authorization_type": {
+              "constant_value": "NONE"
+            },
+            "function_name": {
+              "references": [
+                "aws_lambda_function.api.function_name",
+                "aws_lambda_function.api"
+              ]
+            }
+          },
+          "schema_version": 0
+        }
+      ]
+    }
+  },
+  "relevant_attributes": [
+    {
+      "resource": "aws_lambda_function.api",
+      "attribute": [
+        "function_name"
+      ]
+    }
+  ],
+  "applyable": true,
+  "complete": true,
+  "errored": false
+}
