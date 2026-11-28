@@ -1,0 +1,19 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.77.0"
+  },
+  "ArtifactName": "fixtures/kms-rotation/pass/plan.json",
+  "ArtifactType": "filesystem",
+  "Results": [
+    {
+      "Target": "plan.json",
+      "Class": "config",
+      "Type": "json",
+      "MisconfSummary": {
+        "Successes": 20,
+        "Failures": 0
+      }
+    }
+  ]
+}

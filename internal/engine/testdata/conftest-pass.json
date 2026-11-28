@@ -1,0 +1,12 @@
+[
+	{
+		"filename": "fixtures/s3-versioning/pass/plan.json",
+		"namespace": "tfpp.s3.versioning",
+		"successes": 1
+	},
+	{
+		"filename": "fixtures/s3-versioning/pass/plan.json",
+		"namespace": "lib.tfpp.plan",
+		"successes": 0
+	}
+]

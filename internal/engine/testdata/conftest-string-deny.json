@@ -1,0 +1,12 @@
+[
+	{
+		"filename": "plan.json",
+		"namespace": "main",
+		"successes": 0,
+		"failures": [
+			{
+				"msg": "bucket has no tags"
+			}
+		]
+	}
+]

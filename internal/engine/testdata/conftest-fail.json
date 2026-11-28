@@ -1,0 +1,27 @@
+[
+	{
+		"filename": "fixtures/s3-versioning/fail/plan.json",
+		"namespace": "tfpp.s3.versioning",
+		"successes": 0,
+		"failures": [
+			{
+				"msg": "aws_s3_bucket.data: versioning is not enabled",
+				"metadata": {
+					"address": "aws_s3_bucket.data",
+					"id": "TFPP-S3-003",
+					"query": "data.tfpp.s3.versioning.deny"
+				}
+			}
+		]
+	},
+	{
+		"filename": "fixtures/s3-versioning/fail/plan.json",
+		"namespace": "tfpp.s3.sse_kms",
+		"successes": 2
+	},
+	{
+		"filename": "fixtures/s3-versioning/fail/plan.json",
+		"namespace": "lib.tfpp.plan",
+		"successes": 0
+	}
+]

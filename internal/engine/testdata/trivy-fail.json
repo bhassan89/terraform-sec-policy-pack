@@ -1,0 +1,46 @@
+{
+  "SchemaVersion": 2,
+  "Trivy": {
+    "Version": "0.77.0"
+  },
+  "ArtifactName": "fixtures/kms-rotation/fail/plan.json",
+  "ArtifactType": "filesystem",
+  "Results": [
+    {
+      "Target": "plan.json",
+      "Class": "config",
+      "Type": "json",
+      "MisconfSummary": {
+        "Successes": 19,
+        "Failures": 1
+      },
+      "Misconfigurations": [
+        {
+          "Type": "JSON Security Check",
+          "ID": "TFPP-KMS-001",
+          "AVDID": "TFPP-KMS-001",
+          "Title": "KMS key rotation is disabled",
+          "Message": "aws_kms_key.app: enable_key_rotation is not true",
+          "Namespace": "tfpp.kms.rotation",
+          "Query": "data.tfpp.kms.rotation.deny",
+          "Severity": "MEDIUM",
+          "Status": "FAIL",
+          "CauseMetadata": {
+            "Provider": "Json",
+            "Service": "general"
+          }
+        },
+        {
+          "Type": "JSON Security Check",
+          "ID": "TFPP-KMS-002",
+          "AVDID": "TFPP-KMS-002",
+          "Title": "KMS key policy allows Principal \"*\" without a condition",
+          "Message": "No issues found",
+          "Namespace": "tfpp.kms.policy_public_principal",
+          "Severity": "CRITICAL",
+          "Status": "PASS"
+        }
+      ]
+    }
+  ]
+}
