@@ -27,7 +27,7 @@ import data.lib.tfpp.plan
 
 default required_log_types := {"api", "audit", "authenticator"}
 
-required_log_types := {t | some t in data.tfpp.eks_required_log_types}
+required_log_types := {t | some t in data.tfpp.eks_required_log_types} if data.tfpp.eks_required_log_types
 
 deny contains res if {
 	some r in plan.resources("aws_eks_cluster")
