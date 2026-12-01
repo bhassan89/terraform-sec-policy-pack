@@ -34,7 +34,7 @@ default deprecated := {
 	"ruby2.7", "ruby3.2",
 }
 
-deprecated := {x | some x in data.tfpp.lambda_deprecated_runtimes}
+deprecated := {x | some x in data.tfpp.lambda_deprecated_runtimes} if data.tfpp.lambda_deprecated_runtimes
 
 deny contains res if {
 	some r in plan.resources("aws_lambda_function")
