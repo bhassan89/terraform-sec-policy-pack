@@ -25,3 +25,7 @@ test_source_from_other_resource if {
 test_service_principal if {
 	count(check.deny) == 0 with input as perm({"principal": "events.amazonaws.com"})
 }
+
+test_function_url_left_to_lam001 if {
+	count(check.deny) == 0 with input as perm({"principal": "*", "action": "lambda:InvokeFunctionUrl"})
+}

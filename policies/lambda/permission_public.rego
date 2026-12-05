@@ -4,7 +4,8 @@
 #   aws_lambda_permission with principal = "*" and no source_arn adds a
 #   resource policy statement that lets any AWS account invoke the function.
 #   With a source_arn the statement is scoped to one caller, such as a specific
-#   API Gateway stage.
+#   API Gateway stage. Function URL permissions (lambda:InvokeFunctionUrl) are
+#   left to TFPP-LAM-001.
 # scope: package
 # related_resources:
 #   - https://docs.aws.amazon.com/lambda/latest/dg/access-control-resource-based.html
@@ -32,6 +33,7 @@ has_source(r) if plan.unknown(r, "source_arn")
 deny contains res if {
 	some r in plan.resources("aws_lambda_permission")
 	plan.after(r).principal == "*"
+	plan.after(r).action != "lambda:InvokeFunctionUrl"
 	not has_source(r)
 	res := plan.result(rego.metadata.chain(), sprintf("principal * can call %s with no source_arn", [plan.after(r).action]), r)
 }
