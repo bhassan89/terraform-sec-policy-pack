@@ -2,7 +2,9 @@
 
 Rego policies for Terraform plans that touch EKS, RDS, S3, KMS and Lambda. The
 same files run under `conftest` and as Trivy custom checks, so a team can use
-whichever tool is already in its pipeline.
+whichever tool is already in its pipeline. A Go fixture runner checks that every
+policy fires on its failing fixture, stays quiet on its passing one, and doesn't
+fire anywhere else.
 
 ## What it checks
 
@@ -37,3 +39,96 @@ Some thresholds can be changed with data documents, no policy edits needed:
 | `tfpp.eks_required_log_types` | `["api", "audit", "authenticator"]` | TFPP-EKS-003 |
 | `tfpp.rds_min_backup_days` | `7` | TFPP-RDS-004 |
 | `tfpp.lambda_deprecated_runtimes` | see `policies/lambda/deprecated_runtime.rego` | TFPP-LAM-003 |
+
+## Layout
+
+```
+policies/
+  lib/plan.rego        plan helpers: resources(), linked(), result()
+  lib/iam.rego         policy document helpers
+  lib/testing.rego     builders for unit tests
+  <service>/<check>.rego and <check>_test.rego
+fixtures/<short_code>/{pass,fail}/
+  main.tf              the Terraform the fixture is about
+  plan.json            terraform show -json of it, rendered by scripts/render-plans.sh
+cmd/fixture-runner     Go harness
+```
+
+## Usage
+
+Make a plan JSON first:
+
+```
+terraform plan -out tfplan
+terraform show -json tfplan > tfplan.json
+```
+
+### conftest
+
+```
+conftest test --all-namespaces -p policies tfplan.json
+
+# with overrides
+echo '{"tfpp": {"eks_min_version": "1.34"}}' > tfpp.json
+conftest test --all-namespaces -p policies --data tfpp.json tfplan.json
+```
+
+`--all-namespaces` is needed because each check lives in its own package
+(`tfpp.s3.versioning` etc.), which is what Trivy requires.
+
+```
+FAIL - tfplan.json - tfpp.s3.public_access_block - aws_s3_bucket.data: public access block aws_s3_bucket_public_access_block.data leaves block_public_policy off
+```
+
+With `-o json` each failure carries `metadata.id` (the check id) and
+`metadata.address`.
+
+### trivy
+
+```
+trivy config \
+  --misconfig-scanners json \
+  --config-check policies \
+  --check-namespaces tfpp \
+  tfplan.json
+```
+
+```
+TFPP-RDS-002 (CRITICAL): aws_rds_cluster_instance.reports: publicly_accessible = true
+```
+
+`--misconfig-scanners json` matters. Without it Trivy recognises the file as a
+Terraform plan, converts it into its own cloud model and runs only checks
+written against that model (`input.aws.s3.buckets` and so on). With it, the plan
+is handed to the checks as-is, which is what these policies read. The metadata
+blocks use `input.selector: type: json` for the same reason; `type: cloud` would
+make Trivy skip them on raw plan JSON.
+
+Add `--skip-check-update` to stop Trivy downloading its built-in check bundle
+on every run.
+
+### Fixture runner
+
+```
+make check     # conftest on all 40 fixtures
+make trivy     # conftest and trivy
+go run ./cmd/fixture-runner -run 's3-' -v
+go run ./cmd/fixture-runner -o json
+```
+
+For each `fixtures/<short_code>/fail` the runner expects findings with exactly
+that check's id; for each `pass` directory it expects none. It maps directory
+names to ids by reading `custom.short_code` from the policy metadata, and fails
+if a check has no pass or fail fixture. Exit code is 0 when everything matches,
+1 on any mismatch, 2 on usage or setup errors.
+
+### Make targets
+
+| Target | Does |
+|--------|------|
+| `make all` | fmt-check, opa-test, go-test, check |
+| `make opa-test` | `opa check --strict` and `opa test` |
+| `make go-test` | `go vet` and `go test -race` |
+| `make check` / `make trivy` | fixture runner with conftest / conftest + trivy |
+| `make plans` | re-render every `plan.json` from its `main.tf` |
+| `make fmt` | opa fmt, gofmt, terraform fmt |
