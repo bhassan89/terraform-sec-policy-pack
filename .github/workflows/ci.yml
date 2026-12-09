@@ -57,3 +57,15 @@ jobs:
       - name: fixtures (conftest + trivy)
         run: go run ./cmd/fixture-runner -trivy
 
+  terraform:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.8
+      - run: terraform fmt -check -recursive fixtures
+      - name: plans are up to date
+        run: |
+          scripts/render-plans.sh
+          git diff --exit-code fixtures
