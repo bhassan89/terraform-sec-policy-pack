@@ -6,6 +6,30 @@ whichever tool is already in its pipeline. A Go fixture runner checks that every
 policy fires on its failing fixture, stays quiet on its passing one, and doesn't
 fire anywhere else.
 
+## Threat model
+
+These checks look at what is about to be created or changed, before `apply`.
+That is the cheapest point to stop a misconfiguration, but also the point where
+the least is known: ids, ARNs and anything computed by AWS are still unknown.
+The policies target the mistakes that are visible in a plan and that turn into
+incidents later:
+
+- Data stores reachable from the internet: a public RDS endpoint, an EKS API
+  open to 0.0.0.0/0, a bucket or key policy that allows `Principal: "*"`, a
+  Lambda function URL with no auth.
+- Data stores whose contents survive a stolen credential: no customer managed
+  KMS key on S3, Lambda environment variables or EKS secrets, so access is
+  never checked a second time and never shows up per decrypt in CloudTrail.
+- No way back after a destructive change: no versioning, no deletion
+  protection, backups kept for a day.
+- No record of what happened: EKS control plane logs off.
+- Software that no longer gets patches: old EKS versions, deprecated Lambda
+  runtimes.
+
+The checks don't try to answer "is this reachable" end to end (security groups,
+route tables, SCPs). They flag the resource setting that makes exposure a single
+mistake away.
+
 ## What it checks
 
 | ID | Fixture dir / short code | Severity | Check |
@@ -132,3 +156,52 @@ if a check has no pass or fail fixture. Exit code is 0 when everything matches,
 | `make check` / `make trivy` | fixture runner with conftest / conftest + trivy |
 | `make plans` | re-render every `plan.json` from its `main.tf` |
 | `make fmt` | opa fmt, gofmt, terraform fmt |
+
+## Design notes
+
+**One file, two tools.** conftest wants `deny` rules returning strings or
+objects with `msg`. Trivy wants a METADATA block, one check per package, and
+`result.new()`, which is a Trivy built-in that OPA and conftest don't have. Its
+docs also accept an object with `msg`, so the policies return
+`{"msg", "id", "address"}`. conftest keeps the extra keys as metadata; Trivy
+drops them and takes the id from METADATA.
+
+**Linking resources.** Since AWS provider v4, versioning, encryption and the
+public access block are separate resources pointing at the bucket by id, and a
+new bucket's id is unknown in the plan. The `configuration` section of the plan
+JSON records the references (`aws_s3_bucket.data.id`), so `lib/plan.rego` links
+resources through those, scoped to the same module, and falls back to matching
+literal names.
+
+**Unknown values.** A value that is unknown at plan time is skipped rather than
+flagged, with one exception: `backup_retention_period` is computed when left
+out of the config, so unknown with no expression in the configuration means
+"not set" and is flagged.
+
+**Plan fixtures are real plans.** `scripts/render-plans.sh` runs `terraform
+plan` with fake credentials and the AWS provider's skip flags, so the fixtures
+have the exact shape `terraform show -json` produces, including defaults and
+`after_unknown`. Nothing in them needs an API call at plan time.
+
+## Limitations
+
+- Only `resource_changes` are checked. Resources that exist in state but don't
+  change are still listed there with a `no-op` action, so they are covered, but
+  resources managed outside this Terraform root are not.
+- Policies built from values unknown at plan time are not checked. A bucket
+  policy that interpolates `aws_s3_bucket.x.arn` is unknown until apply; use a
+  literal ARN or `data.aws_iam_policy_document` with known inputs to get it
+  checked.
+- With `count` or `for_each`, a linked resource (versioning, public access
+  block) that references the bucket resource is treated as covering every
+  instance of it. Per-instance matching would need the index expression, which
+  the plan doesn't record.
+- Any `Condition` makes a `Principal: "*"` statement pass. A condition that
+  doesn't restrict anything (`aws:SecureTransport = true` alone) is not caught.
+- The legacy inline `versioning` and `server_side_encryption_configuration`
+  blocks on `aws_s3_bucket` are not read; they are deprecated in the AWS
+  provider and computed in v6.
+- The EKS version floor and the Lambda runtime list go stale. Both are data
+  overrides so they can be updated without editing the policies.
+- Trivy line numbers and code snippets are not available: the json scanner has
+  no source mapping back to `.tf` files.
