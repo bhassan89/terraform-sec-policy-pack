@@ -157,6 +157,18 @@ if a check has no pass or fail fixture. Exit code is 0 when everything matches,
 | `make plans` | re-render every `plan.json` from its `main.tf` |
 | `make fmt` | opa fmt, gofmt, terraform fmt |
 
+## Adding a check
+
+1. Write `policies/<service>/<name>.rego` with a METADATA block (copy one).
+   Pick a new `custom.id`, set `avd_id` to the same, and a `short_code`.
+2. Build results with `plan.result(rego.metadata.chain(), msg, resource)` so
+   the id comes from the metadata and isn't typed twice.
+3. Write `<name>_test.rego` with inline inputs from `lib/testing.rego`.
+4. Add `fixtures/<short_code>/fail/main.tf` and `pass/main.tf`. The fail one
+   must be compliant with every other check; the runner will tell you if not.
+5. `scripts/render-plans.sh fixtures/<short_code>/fail fixtures/<short_code>/pass`,
+   then `make all`.
+
 ## Design notes
 
 **One file, two tools.** conftest wants `deny` rules returning strings or
